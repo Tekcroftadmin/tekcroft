@@ -24,7 +24,8 @@ body:has(#watch),
 #tekcroft-root:has(#watch),
 #seo-services-page:has(> #main #watch),
 #seo-services-page:has(#watch),
-#seo-services-page:has(#watch) #main{
+#seo-services-page:has(#watch) #main,
+#main:has(> #watch){
   overflow-x:clip;
   overflow-y:visible;
 }
@@ -37,20 +38,24 @@ body:has(#watch),
 }
 
 /* Keep #watch chrome free of page-scoped button / heading overrides */
-#seo-services-page #watch .vx-head h2{
+#seo-services-page #watch .vx-head h2,
+#main > #watch .vx-head h2{
   font-size:clamp(26px,3.3vw,44px) !important;
   font-weight:800 !important;
   max-width:24ch;
   margin:0 auto;
   text-transform:none !important;
 }
-#seo-services-page #watch .vx-cta-wrap .btn{
+#seo-services-page #watch .vx-cta-wrap .btn,
+#main > #watch .vx-cta-wrap .btn{
   transform:none;
 }
-#seo-services-page #watch .vx-cta-wrap .btn:hover{
+#seo-services-page #watch .vx-cta-wrap .btn:hover,
+#main > #watch .vx-cta-wrap .btn:hover{
   transform:translateY(-3px);
 }
-#seo-services-page #watch .vx-cta-wrap .btn::before{
+#seo-services-page #watch .vx-cta-wrap .btn::before,
+#main > #watch .vx-cta-wrap .btn::before{
   display:none;
 }
 
