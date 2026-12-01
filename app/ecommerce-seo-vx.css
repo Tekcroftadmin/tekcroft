@@ -152,6 +152,32 @@ body:has(#watch),
    one place the button covers nothing (the browser's own controls sit along the bottom) */
 .vx.is-playing .vx-cta-wrap{top:calc(var(--vx-t) + clamp(14px,2.6vh,26px)); transform:translateX(-50%);
   justify-content:flex-end; padding:0 clamp(14px,1.8vw,24px);}
+/* Ecommerce + SEO services videos: sit in the YT bottom control gutter (below the
+   red progress bar), centered between left controls and "More videos".
+   Scoped by data-video. Only when the sticky/scroll-expand stage is active
+   (same breakpoints as above). */
+@media (min-width:1101px), (min-width:761px) and (min-aspect-ratio:1/1){
+  #watch[data-video="https://youtu.be/iEubTKkAVUc"].is-playing .vx-cta-wrap,
+  #watch[data-video="https://youtu.be/T1ufBlFFcgE"].is-playing .vx-cta-wrap{
+    left:50%;
+    /* bottom edge ~18–24px up from film bottom → aligns with share / More videos */
+    top:calc(var(--vx-t) + var(--vx-h) - clamp(18px, 2.2vh, 24px));
+    transform:translateX(-50%) translateY(-100%);
+    justify-content:center;
+    padding:0 16px;
+    z-index:5;
+    pointer-events:none;
+  }
+  /* Match shared .btn size (15px / 16×26) — override the smaller .vx.is-playing shrink */
+  #watch[data-video="https://youtu.be/iEubTKkAVUc"].is-playing .vx-cta-wrap .btn,
+  #watch[data-video="https://youtu.be/T1ufBlFFcgE"].is-playing .vx-cta-wrap .btn{
+    pointer-events:auto;
+    padding:16px 26px;
+    font-size:15px;
+    font-weight:700;
+    line-height:1.2;
+  }
+}
 
 /* the vertical SCROLL cue, gone as soon as the film starts to grow */
 .vx-scroll{position:absolute; right:clamp(14px,2.2vw,32px); bottom:clamp(26px,6vh,58px); z-index:4;
