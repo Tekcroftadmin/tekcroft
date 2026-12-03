@@ -40,6 +40,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "55SBbG2s3JANKrrNjf58StaMCCdjNs1v5y8EcnU6mrA",
+    other: {
+      "p:domain_verify": "caf79341ee347e1e923582eba0902829",
+    },
   },
 };
 
