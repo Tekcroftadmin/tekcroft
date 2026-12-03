@@ -12,6 +12,8 @@ import meta from "@/lib/seo-audit-services-meta.json";
 import lcp from "@/lib/seo-audit-services-lcp.json";
 /* Hero lock already loaded by (site)/layout — do not re-import (extra chunks).
    Tiny page ATF CSS is inlined below so it never becomes a blocking chunk. */
+/* Video CTA (#watch) — same scroll-expand player as ecommerce-seo */
+import "@/app/ecommerce-seo-vx.css";
 
 const auditCriticalPath = path.join(
   process.cwd(),
@@ -82,6 +84,7 @@ export default function SeoAuditServicesPage() {
       <DeferredStylesheet href="/css/seo-audit-services.css" />
       <SitePage html={html} prepared />
       <Script src={assets.seoAuditServices} strategy="lazyOnload" />
+      <Script src="/tekcroft-ecommerce-seo-vx.js" strategy="lazyOnload" />
       <JsonLd data={seoAuditServicesSchema} />
     </>
   );

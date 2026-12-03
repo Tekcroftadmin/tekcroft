@@ -152,13 +152,14 @@ body:has(#watch),
    one place the button covers nothing (the browser's own controls sit along the bottom) */
 .vx.is-playing .vx-cta-wrap{top:calc(var(--vx-t) + clamp(14px,2.6vh,26px)); transform:translateX(-50%);
   justify-content:flex-end; padding:0 clamp(14px,1.8vw,24px);}
-/* Ecommerce + SEO services videos: sit in the YT bottom control gutter (below the
-   red progress bar), centered between left controls and "More videos".
-   Scoped by data-video. Only when the sticky/scroll-expand stage is active
-   (same breakpoints as above). */
+/* Ecommerce + SEO services + SEO audit videos: sit in the YT bottom control
+   gutter (below the red progress bar), centered between left controls and
+   "More videos". Scoped by data-video. Only when the sticky/scroll-expand
+   stage is active (same breakpoints as above). */
 @media (min-width:1101px), (min-width:761px) and (min-aspect-ratio:1/1){
   #watch[data-video="https://youtu.be/iEubTKkAVUc"].is-playing .vx-cta-wrap,
-  #watch[data-video="https://youtu.be/T1ufBlFFcgE"].is-playing .vx-cta-wrap{
+  #watch[data-video="https://youtu.be/T1ufBlFFcgE"].is-playing .vx-cta-wrap,
+  #watch[data-video="https://youtu.be/JQffO2czNhM"].is-playing .vx-cta-wrap{
     left:50%;
     /* bottom edge ~18–24px up from film bottom → aligns with share / More videos */
     top:calc(var(--vx-t) + var(--vx-h) - clamp(18px, 2.2vh, 24px));
@@ -170,7 +171,8 @@ body:has(#watch),
   }
   /* Match shared .btn size (15px / 16×26) — override the smaller .vx.is-playing shrink */
   #watch[data-video="https://youtu.be/iEubTKkAVUc"].is-playing .vx-cta-wrap .btn,
-  #watch[data-video="https://youtu.be/T1ufBlFFcgE"].is-playing .vx-cta-wrap .btn{
+  #watch[data-video="https://youtu.be/T1ufBlFFcgE"].is-playing .vx-cta-wrap .btn,
+  #watch[data-video="https://youtu.be/JQffO2czNhM"].is-playing .vx-cta-wrap .btn{
     pointer-events:auto;
     padding:16px 26px;
     font-size:15px;
