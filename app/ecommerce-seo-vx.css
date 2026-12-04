@@ -68,8 +68,11 @@ body:has(#watch),
 .vx-stage{position:sticky; top:var(--nav-h); overflow:hidden; isolation:isolate;
   height:calc(100vh - var(--nav-h));
   height:calc(100svh - var(--nav-h));
-  /* start state, so nothing jumps before the script has measured */
-  --vx-w:80vw; --vx-h:52vh; --vx-t:200px; --vx-r:28px; --vx-e:0; --vx-head:1;}
+  /* start state before JS measures — keep 16:9 so the poster is not cropped */
+  --vx-w:min(82vw, 980px);
+  --vx-h:calc(min(82vw, 980px) * 9 / 16);
+  --vx-t:max(120px, 16vh);
+  --vx-r:28px; --vx-e:0; --vx-head:1;}
 
 /* a faint brand glow behind the pill that fades as the film fills the screen (its opacity is set by the script) */
 .vx-glow{position:absolute; inset:0; z-index:-1; pointer-events:none; will-change:opacity;
@@ -102,8 +105,8 @@ body:has(#watch),
    slight zoom that settles as the film grows */
 .vx-poster{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 50%;
   transform:scale(calc(1.06 - .06 * var(--vx-e)));}
-/* the film is sized to exactly 16:9 (see measure() in the script), so object-fit:cover
-   fills edge to edge with no top/bottom crop and no black bars */
+/* Frame stays 16:9 (CSS fallback + measure()), so cover fills edge-to-edge
+   without cropping the YouTube poster. */
 .vx-media video,
 .vx-media iframe{position:absolute; inset:0; width:100%; height:100%; background:#000; border:0;}
 .vx-media video{object-fit:cover; object-position:50% 45%;}
