@@ -159,7 +159,8 @@ body:has(#watch),
 @media (min-width:1101px), (min-width:761px) and (min-aspect-ratio:1/1){
   #watch[data-video="https://youtu.be/iEubTKkAVUc"].is-playing .vx-cta-wrap,
   #watch[data-video="https://youtu.be/T1ufBlFFcgE"].is-playing .vx-cta-wrap,
-  #watch[data-video="https://youtu.be/JQffO2czNhM"].is-playing .vx-cta-wrap{
+  #watch[data-video="https://youtu.be/JQffO2czNhM"].is-playing .vx-cta-wrap,
+  #watch[data-video="https://youtu.be/UomT5O2ckhI"].is-playing .vx-cta-wrap{
     left:50%;
     /* bottom edge ~18–24px up from film bottom → aligns with share / More videos */
     top:calc(var(--vx-t) + var(--vx-h) - clamp(18px, 2.2vh, 24px));
@@ -172,7 +173,8 @@ body:has(#watch),
   /* Match shared .btn size (15px / 16×26) — override the smaller .vx.is-playing shrink */
   #watch[data-video="https://youtu.be/iEubTKkAVUc"].is-playing .vx-cta-wrap .btn,
   #watch[data-video="https://youtu.be/T1ufBlFFcgE"].is-playing .vx-cta-wrap .btn,
-  #watch[data-video="https://youtu.be/JQffO2czNhM"].is-playing .vx-cta-wrap .btn{
+  #watch[data-video="https://youtu.be/JQffO2czNhM"].is-playing .vx-cta-wrap .btn,
+  #watch[data-video="https://youtu.be/UomT5O2ckhI"].is-playing .vx-cta-wrap .btn{
     pointer-events:auto;
     padding:16px 26px;
     font-size:15px;
