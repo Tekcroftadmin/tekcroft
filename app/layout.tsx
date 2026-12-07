@@ -69,10 +69,24 @@ export default function RootLayout({
         <meta charSet="utf-8" />
       </head>
       <body className={inter.className} suppressHydrationWarning>
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-TKG86CG3"
+            height={0}
+            width={0}
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         {/* Capture #section before paint, strip it from the URL, stay at top;
             NoHashScroll then smooth-scrolls to the matching element id. */}
         <Script id="no-hash-scroll-boot" strategy="beforeInteractive">
           {`(function(){try{if("scrollRestoration"in history)history.scrollRestoration="manual";var h=location.hash;if(h&&h.length>1){window.__tekcroftHash=decodeURIComponent(h.slice(1));history.replaceState(null,"",location.pathname+location.search)}scrollTo(0,0)}catch(e){}})();`}
+        </Script>
+        {/* Google Tag Manager + dataLayer / gtag helper */}
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TKG86CG3');window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`}
         </Script>
         <NoHashScroll />
         <JsonLd data={sitewideSchema} />

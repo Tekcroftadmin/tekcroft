@@ -194,12 +194,12 @@ const nextConfig = {
       "frame-ancestors 'self'",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://www.googletagmanager.com https://www.google-analytics.com",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://comic-peachpuff-ibis-64.hostingersite.com https://*.hostingersite.com https://www.tekcroft.com https://tekcroft.com",
+      "img-src 'self' data: blob: https://comic-peachpuff-ibis-64.hostingersite.com https://*.hostingersite.com https://www.tekcroft.com https://tekcroft.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com",
       "font-src 'self' data:",
-      "connect-src 'self' https://comic-peachpuff-ibis-64.hostingersite.com https://*.hostingersite.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com",
+      "connect-src 'self' https://comic-peachpuff-ibis-64.hostingersite.com https://*.hostingersite.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
       "media-src 'self' data: blob:",
       "worker-src 'self' blob:",
-      "frame-src 'self' https://www.google.com https://maps.google.com",
+      "frame-src 'self' https://www.google.com https://maps.google.com https://www.googletagmanager.com",
     ].join("; ");
 
     const securityHeaders = [
