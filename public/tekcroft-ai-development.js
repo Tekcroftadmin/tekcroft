@@ -1,9 +1,36 @@
-/* === v4-script === */
+/* === v4-script — remount-safe for App Router soft-nav / back === */
 (function(){
-const P=[["db","Unprepared data","Disparate or untagged records get audited before building begins, not found halfway into the project."],["flag","Pilot projects that never reach production","Each build is run against real-world systems and real-world loads, not sample data."],["undo","Writeback issues","Any write to your CRM or database gets tracked and rolled back should it fail partway through."],["gauge","Latency under load","Latency is tested using your real traffic, not a quiet environment designed for demos."],["coin","Uncontrolled costs post-launch","Usage costs and retries are limited and watched from day one, not open-ended."],["layers","Model version drift","Model versions are locked and validated before any provider updates your system."],["shield","Security issues around access","Retrieval adheres to your permissions, so nothing can be returned that a user is not authorized to view."]];
-const ic=k=>`<svg viewBox="0 0 24 24"><use href="#v4-${k}"/></svg>`;
-P.forEach((p,i)=>{document.getElementById(i<3?"v4L":i<6?"v4R":"v4B").insertAdjacentHTML("beforeend",`<div class="card" style="--i:${i}"><div class="ic">${ic(p[0])}</div><div><h3>${p[1]}</h3><p>${p[2]}</p></div></div>`)});
-P.forEach((t,i)=>document.getElementById("v4T").insertAdjacentHTML("beforeend",`<div class="tile" style="--i:${i}">${ic(t[0])}<span>${t[1]}</span><u>!</u></div>`));
+  var P=[["db","Unprepared data","Disparate or untagged records get audited before building begins, not found halfway into the project."],["flag","Pilot projects that never reach production","Each build is run against real-world systems and real-world loads, not sample data."],["undo","Writeback issues","Any write to your CRM or database gets tracked and rolled back should it fail partway through."],["gauge","Latency under load","Latency is tested using your real traffic, not a quiet environment designed for demos."],["coin","Uncontrolled costs post-launch","Usage costs and retries are limited and watched from day one, not open-ended."],["layers","Model version drift","Model versions are locked and validated before any provider updates your system."],["shield","Security issues around access","Retrieval adheres to your permissions, so nothing can be returned that a user is not authorized to view."]];
+  function ic(k){ return '<svg viewBox="0 0 24 24"><use href="#v4-'+k+'"/></svg>'; }
+  function mountV4(){
+    var L=document.getElementById("v4L");
+    var R=document.getElementById("v4R");
+    var B=document.getElementById("v4B");
+    var T=document.getElementById("v4T");
+    if(!L || !R || !B || !T) return;
+    /* Soft-nav remounts empty hosts — refill. Guard against double-inject. */
+    if(L.getAttribute("data-v4-wired")==="1") return;
+    L.setAttribute("data-v4-wired","1");
+    L.innerHTML=""; R.innerHTML=""; B.innerHTML=""; T.innerHTML="";
+    P.forEach(function(p,i){
+      var host=i<3?L:i<6?R:B;
+      host.insertAdjacentHTML("beforeend",'<div class="card" style="--i:'+i+'"><div class="ic">'+ic(p[0])+'</div><div><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div></div>');
+    });
+    P.forEach(function(t,i){
+      T.insertAdjacentHTML("beforeend",'<div class="tile" style="--i:'+i+'">'+ic(t[0])+'<span>'+t[1]+'</span><u>!</u></div>');
+    });
+  }
+  mountV4();
+  if(!window.__tekcroftAidV4NavBound){
+    window.__tekcroftAidV4NavBound=true;
+    ["tekcroft:nav","pageshow","popstate"].forEach(function(ev){
+      window.addEventListener(ev, function(){
+        var L=document.getElementById("v4L");
+        if(L) L.removeAttribute("data-v4-wired");
+        mountV4();
+      });
+    });
+  }
 })();
 
 /* === sc3-script === */
@@ -1235,38 +1262,53 @@ var $$ = function(s, r){
 })();
 
 
-/* === aid-services-tm-script === */
+/* === aid-services-tm-script — remount-safe for App Router soft-nav / back === */
 (function(){
-  var rail=document.querySelector('#services-2 [data-tm]'); if(!rail) return;
-  var items=[].slice.call(rail.querySelectorAll('.tm-item'));
-  items.forEach(function(el){ var b=document.createElement('span'); b.className='tm-prog';
-    b.setAttribute('aria-hidden','true'); el.appendChild(b); });
-  var at=0, timer=null, held=false;
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show(i){
-    at=(i+items.length)%items.length;
-    items.forEach(function(el,k){ var on=k===at; el.classList.toggle('on',on);
-      el.setAttribute('aria-selected',String(on));
-      if(on){ var b=el.querySelector('.tm-prog'); if(b){ b.style.animation='none'; void b.offsetWidth; b.style.animation=''; } }
+  function mountAidTm(){
+    var rail=document.querySelector('#services-2 [data-tm]'); if(!rail) return;
+    if(rail.getAttribute('data-tc-wired')==='1') return;
+    rail.setAttribute('data-tc-wired','1');
+    var items=[].slice.call(rail.querySelectorAll('.tm-item'));
+    items.forEach(function(el){
+      if(el.querySelector('.tm-prog')) return;
+      var b=document.createElement('span'); b.className='tm-prog';
+      b.setAttribute('aria-hidden','true'); el.appendChild(b);
+    });
+    var at=0, timer=null, held=false;
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(i){
+      at=(i+items.length)%items.length;
+      items.forEach(function(el,k){ var on=k===at; el.classList.toggle('on',on);
+        el.setAttribute('aria-selected',String(on));
+        if(on){ var b=el.querySelector('.tm-prog'); if(b){ b.style.animation='none'; void b.offsetWidth; b.style.animation=''; } }
+      });
+    }
+    function play(){ stop(); rail.classList.remove('paused'); if(!held && !reduce) timer=setInterval(function(){ show(at+1); },6000); }
+    function stop(){ clearInterval(timer); }
+    function hold(){ held=true; stop(); rail.classList.add('paused'); clearTimeout(hold._t);
+      hold._t=setTimeout(function(){ held=false; play(); },12000); }
+    items.forEach(function(el,i){
+      el.addEventListener('mouseenter',function(){ clearTimeout(rail._hi); rail._hi=setTimeout(function(){ if(at!==i) show(i); },220); });
+      el.addEventListener('mouseleave',function(){ clearTimeout(rail._hi); });
+      el.addEventListener('click',function(){ hold(); show(i); });
+      el.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); hold(); show(i); return; }
+        var to = e.key==='ArrowRight'||e.key==='ArrowDown' ? i+1 : e.key==='ArrowLeft'||e.key==='ArrowUp' ? i-1 : -1;
+        if(to<0||to>=items.length) return;
+        e.preventDefault(); items[to].focus(); hold(); show(to);
+      });
+    });
+    rail.addEventListener('mouseenter',function(){ stop(); rail.classList.add('paused'); });
+    rail.addEventListener('mouseleave',function(){ rail.classList.remove('paused'); if(!held) play(); });
+    show(0);
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? play() : stop(); }); },{threshold:.25});
+    io.observe(rail);
+  }
+  mountAidTm();
+  if(!window.__tekcroftAidTmNavBound){
+    window.__tekcroftAidTmNavBound=true;
+    ["tekcroft:nav","pageshow","popstate"].forEach(function(ev){
+      window.addEventListener(ev, mountAidTm);
     });
   }
-  function play(){ stop(); rail.classList.remove('paused'); if(!held && !reduce) timer=setInterval(function(){ show(at+1); },6000); }
-  function stop(){ clearInterval(timer); }
-  function hold(){ held=true; stop(); rail.classList.add('paused'); clearTimeout(hold._t);
-    hold._t=setTimeout(function(){ held=false; play(); },12000); }
-  items.forEach(function(el,i){
-    el.addEventListener('mouseenter',function(){ clearTimeout(rail._hi); rail._hi=setTimeout(function(){ if(at!==i) show(i); },220); }); el.addEventListener('mouseleave',function(){ clearTimeout(rail._hi); });
-    el.addEventListener('click',function(){ hold(); show(i); });
-    el.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); hold(); show(i); return; }
-      var to = e.key==='ArrowRight'||e.key==='ArrowDown' ? i+1 : e.key==='ArrowLeft'||e.key==='ArrowUp' ? i-1 : -1;
-      if(to<0||to>=items.length) return;
-      e.preventDefault(); items[to].focus(); hold(); show(to);
-    });
-  });
-  rail.addEventListener('mouseenter',function(){ stop(); rail.classList.add('paused'); });
-  rail.addEventListener('mouseleave',function(){ rail.classList.remove('paused'); if(!held) play(); });
-  show(0);
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? play() : stop(); }); },{threshold:.25});
-  io.observe(rail);
 })();
