@@ -346,6 +346,7 @@ export default function SiteShell({
     isFirstPathEffect.current = false;
     if (!hardBootInProgress) {
       boot.classList.add("done");
+      if (boot instanceof HTMLElement) boot.style.display = "none";
       document.body.classList.remove("booting");
       document.getElementById("top")?.classList.add("play");
     }

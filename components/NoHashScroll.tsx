@@ -61,13 +61,41 @@ function clearBodyLockStyles() {
   h.style.position = "";
   b.classList.remove("menu-open", "no-scroll", "mnav-open", "nav-open");
   h.classList.remove("menu-open", "no-scroll", "mnav-open", "nav-open");
+  /* Modal lock also pads the fixed nav — clear that too. */
+  const nav = document.getElementById("nav");
+  if (nav) nav.style.paddingRight = "";
 }
 
-/** Soft-nav remounts #boot — dismiss so it cannot sit as a blank curtain. */
+/**
+ * Next.js App Router keeps prior-route CSS <link>s after soft-nav / back.
+ * Booking CSS used global body{display:flex;align-items:center} and shared
+ * class names (.wrap / .card) — disable that chunk off the booking route.
+ */
+function neutralizeLeakedRouteCss() {
+  const onBook = Boolean(document.getElementById("tekcroft-book"));
+  document.querySelectorAll('link[rel="stylesheet"]').forEach((node) => {
+    if (!(node instanceof HTMLLinkElement)) return;
+    const href = node.getAttribute("href") || node.href || "";
+    if (!/book-a-free-evaluation/i.test(href)) return;
+    node.disabled = !onBook;
+  });
+  if (onBook) return;
+  const b = document.body;
+  /* Clear any inline leftovers; stylesheet disable handles the cascade. */
+  b.style.removeProperty("display");
+  b.style.removeProperty("align-items");
+  b.style.removeProperty("justify-content");
+  b.style.removeProperty("min-height");
+  b.style.removeProperty("padding");
+}
+
+/** Soft-nav / back remounts #boot without .done — never leave the curtain up. */
 function dismissBoot() {
   const boot = document.getElementById("boot");
-  if (boot && !document.body.classList.contains("booting")) {
+  if (boot) {
     boot.classList.add("done");
+    /* Belt: critical CSS uses .boot.done{display:none}; force if sheet lagging. */
+    if (boot instanceof HTMLElement) boot.style.display = "none";
   }
   document.body.classList.remove("booting");
 }
@@ -139,6 +167,7 @@ function pinScrollTop() {
  */
 function resetScrollTop() {
   clearBodyLockStyles();
+  neutralizeLeakedRouteCss();
   try {
     window.__tekcroftCloseMnav?.({ skipRestore: true });
   } catch {
@@ -230,8 +259,21 @@ export default function NoHashScroll() {
     };
     window.addEventListener("hashchange", onHashChange);
 
-    /* bfcache / browser back: always re-pin to top unless a hash target remains. */
+    /* bfcache / browser back: re-pin scroll, re-activate deferred CSS, refresh reveals. */
     const onPageShow = (e: PageTransitionEvent) => {
+      try {
+        document.querySelectorAll("link[data-deferred-css]").forEach((node) => {
+          if (node instanceof HTMLLinkElement) node.media = "all";
+        });
+      } catch {
+        /* ignore */
+      }
+      try {
+        window.dispatchEvent(new Event("tekcroft:nav"));
+        window.__tekcroftPageInit?.();
+      } catch {
+        /* ignore */
+      }
       if (window.__tekcroftHash || window.location.hash) {
         consumeHashScroll(e.persisted ? "auto" : "smooth");
         return;
@@ -302,7 +344,8 @@ export default function NoHashScroll() {
       /* Soft-nav between pages: pin to top so fixed nav is not mid-hero. */
       resetScrollTop();
     }
-    /* Soft-nav / back-forward: re-init reveals + button labels. */
+    /* Soft-nav / back-forward: drop leaked route CSS, re-init reveals. */
+    neutralizeLeakedRouteCss();
     try {
       window.dispatchEvent(new Event("tekcroft:nav"));
       window.__tekcroftPageInit?.();

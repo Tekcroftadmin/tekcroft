@@ -181,7 +181,7 @@ body{margin:0; background:var(--bg); color:var(--text); font-size:var(--body); l
      after soft-nav / back on mobile. */
   -webkit-font-smoothing:antialiased; overflow-x:clip;
   transition:background .35s var(--ease), color .35s var(--ease);}
-h1,h2,h3,h4,h5,h6{font-family:var(--font-display); margin:0; font-weight:800;}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-display); margin:0; font-weight:800; line-height:1.2;}
 h1{font-size:var(--h1);} h3{font-size:var(--h3);}
 h4{font-size:var(--h4);} h5,h6{font-size:var(--h5);}
 p{margin:0;}
@@ -6403,6 +6403,13 @@ html[data-theme="dark"] .ig-ic{background:hsl(var(--brand-h) 40% 18%);}
   box-shadow:0 12px 28px -14px hsl(var(--brand-h) 100% 34% / .55);
 }
 #industries .ix-say > .btn .arw{color:#fff; border-color:rgba(255,255,255,.92);}
+/* Rest rule above beats .btn:hover .arw on color — keep arrow visible on the white hover disc */
+#industries .ix-say > .btn:hover .arw,
+#industries .ix-say > .btn:focus-visible .arw{
+  color:var(--ink-plate);
+  background:var(--n0);
+  border-color:transparent;
+}
 
 .ix-board{padding:clamp(16px,1.8vw,24px); border-radius:24px; background:var(--bg-alt);
   border:1px solid var(--border); position:relative; overflow:hidden;}

@@ -90,6 +90,10 @@ export default function RootLayout({
         <Script id="no-hash-scroll-boot" strategy="beforeInteractive">
           {`(function(){try{if("scrollRestoration"in history)history.scrollRestoration="manual";var h=location.hash;if(h&&h.length>1){window.__tekcroftHash=decodeURIComponent(h.slice(1));history.replaceState(null,"",location.pathname+location.search)}scrollTo(0,0)}catch(e){}})();`}
         </Script>
+        {/* Back/bfcache: deferred CSS can stick on media=print after soft-nav remounts */}
+        <Script id="deferred-css-activate" strategy="beforeInteractive">
+          {`(function(){function book(){try{var onBook=!!document.getElementById('tekcroft-book');document.querySelectorAll('link[rel=stylesheet]').forEach(function(l){var h=l.getAttribute('href')||l.href||'';if(/book-a-free-evaluation/i.test(h))l.disabled=!onBook})}catch(e){}}function wire(){try{document.querySelectorAll('link[data-deferred-css]').forEach(function(l){if(l.getAttribute('data-tc-on')==='1')return;l.setAttribute('data-tc-on','1');var flip=function(){l.media='all'};if(l.sheet)flip();else l.addEventListener('load',flip,{once:true})});book()}catch(e){}}function force(){try{document.querySelectorAll('link[data-deferred-css]').forEach(function(l){l.media='all'});book()}catch(e){}}wire();['pageshow','popstate','tekcroft:nav'].forEach(function(ev){window.addEventListener(ev,force)});try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var ns=ms[i].addedNodes;for(var j=0;j<ns.length;j++){var n=ns[j];if(n.nodeType!==1)continue;if((n.matches&&n.matches('link[data-deferred-css]'))||(n.querySelector&&n.querySelector('link[data-deferred-css]'))){wire();return}}}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}})();`}
+        </Script>
         <NoHashScroll />
         <JsonLd data={sitewideSchema} />
         {children}

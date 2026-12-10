@@ -181,7 +181,7 @@ body{margin:0; background:var(--bg); color:var(--text); font-size:var(--body); l
      after soft-nav / back on mobile. */
   -webkit-font-smoothing:antialiased; overflow-x:clip;
   transition:background .35s var(--ease), color .35s var(--ease);}
-h1,h2,h3,h4,h5,h6{font-family:var(--font-display); margin:0; font-weight:800;}
+h1,h2,h3,h4,h5,h6{font-family:var(--font-display); margin:0; font-weight:800; line-height:1.2;}
 h1{font-size:var(--h1);} h3{font-size:var(--h3);}
 h4{font-size:var(--h4);} h5,h6{font-size:var(--h5);}
 p{margin:0;}
